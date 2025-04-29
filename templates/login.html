@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CarBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Al-Ameen Dealership</div>
+        <nav>
+                
+            <ul class="nav-links" id="navLinks">
+                <li class="close-btn" onclick="toggleMenu()">✖</li>
+                <li><a href="{{url_for('home') }}">Home</a></li>
+                <li><a href="{{url_for('cars')  }}">Listing</a></li>
+                <li><a href="{{url_for('features') }}">Features</a></li>
+                <li><a href="{{url_for('about') }}">About</a></li>
+                <li><a href="{{url_for('contact') }}">Contact</a></li> 
+                
+                
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                &#9776;
+            </div>
+        </nav>
+    </header>
+    <section class="login-section">
+        <div class="login-container">
+            <div class="login-form">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <div class="button-container">
+                        <button type="submit">Login</button>
+                    </div>
+                </form>
+                <p>Don't have an account? <a href="{{ url_for('register_page') }}">Sign Up</a></p>
+            </div>
+        </div>
+    </section>
+</body>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</html>

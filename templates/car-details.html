@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Al-Ameen Dealership</div>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li class="close-btn" onclick="toggleMenu()">✖</li>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('cars') }}">Listing</a></li>
+                <li><a href="{{ url_for('features') }}">Features</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('login') }}" class="login-btn">Login</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                &#9776;
+            </div>
+        </nav>
+    </header>
+
+    <section class="car-details" id="car-details"></section>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const params = new URLSearchParams(window.location.search);
+            const carId = params.get("id");
+
+            if (carId) {
+                fetch(`http://127.0.0.1:5001/car/${carId}`)
+                    .then(response => response.json())
+                    .then(car => {
+                        const detailsSection = document.getElementById("car-details");
+                        detailsSection.innerHTML = `
+                            <h1>${car.model} ${car.name}</h1>
+                            <img src="${car.image_url || 'default.jpg'}" alt="${car.name}">
+                            <p><strong>Price:</strong> £${new Intl.NumberFormat().format(car.price)}</p>
+                            <p><strong>Fuel Type:</strong> ${car.fuel_type}</p>
+                            <p><strong>Car Type:</strong> ${car.car_type}</p>
+                            <p><strong>Horsepower:</strong> ${car.horsepower} HP</p>
+                            <p><strong>Cylinders:</strong> ${car.cylinders} </p>
+                            <p><strong>Transmission:</strong> ${car.transmission}</p>
+                            <p><strong>Number of Doors:</strong> ${car.number_of_doors}</p>
+                            <p><strong>Colour:</strong> ${car.colour}</p>
+                            <button onclick="window.history.back()">Go Back</button>
+                        `;
+                    })
+                    .catch(error => console.error("Error fetching car details:", error));
+            } else {
+                document.getElementById("car-details").innerHTML = "<p>Car not found.</p>";
+            }
+        });
+    </script>
+</body>
+</html>

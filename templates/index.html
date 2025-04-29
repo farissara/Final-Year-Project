@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Ameen Dealership - Your Personal Car Advisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Al-Ameen Dealership</div>
+        <nav>
+            
+            <ul class="nav-links" id="navLinks">
+                <li class="close-btn" onclick="toggleMenu()">✖</li>
+                <!-- <li class="search-container">
+                    <a id="searchLink" class="search-link" href="#">Search</a>
+                    <form id="searchForm" class="search-form" onsubmit="searchCars(event)">
+                        <input type="text" id="searchInput" placeholder="Search for a car..." required>
+                        <button type="submit" class="go-btn">Go</button>
+                    </form>
+                </li> -->
+                <li><a href="{{url_for('cars')  }}">Listing</a></li>
+                <li><a href="{{url_for('features') }}">Features</a></li>
+                <li><a href="{{url_for('about') }}">About</a></li>
+                <li><a href="{{url_for('contact') }}">Contact</a></li> 
+                <li><a href="{{url_for('login') }}" class="login-btn">Login</a></li>
+                
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                &#9776;
+            </div>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <h1>Welcome to Al-Ameen Dealership</h1>
+        <p>Your personal assistant for finding the perfect car</p>
+        <button onclick="redirectToLogin()" class="chat-btn">Start Chatting</button>
+    </main>    
+    <section id="features" class="features">
+        <h2>Why Choose Al-Ameen Dealership?</h2>
+        <div class="feature-cards">
+            <div class="card">
+                <h3>Personalized Suggestions</h3>
+                <p>Receive tailored car recommendations based on your preferences.</p>
+            </div>
+            <div class="card">
+                <h3>24/7 Assistance</h3>
+                <p>Get support anytime, anywhere, without delays.</p>
+            </div>
+            <div class="card">
+                <h3>Simple & Fast</h3>
+                <p>Quickly find your ideal car without complicated filters.</p>
+            </div>
+        </div>
+    </section>
+    <section id="video" class="video-section">
+        <h2>Experience Al-Ameen Dealership</h2>
+        <video controls>
+            <source src="{{ url_for('static', filename='dealership-tour.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+    
+    <section id="testimonials" class="testimonials">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonial-cards">
+            <div class="testimonial">
+                <p>"The car suggestions were spot on! Found my dream car in minutes."</p>
+                <h4>- John Doe</h4>
+            </div>
+            <div class="testimonial">
+                <p>"Fantastic service! The chatbot made everything so easy."</p>
+                <h4>- Faris Sara</h4>
+            </div>
+            <div class="testimonial">
+                <p>"Fantastic service! The chatbot made everything so easy."</p>
+                <h4>- Wizy Freezy</h4>
+            </div>
+        </div>
+    </section>
+    
+    
+    <footer class="footer">
+        <p>&copy; 2025 Al-Ameen. All rights reserved.</p>
+        <p>-</p>
+        <div class="social-media">
+            <a href="https://en-gb.facebook.com/login/web/"><img src="{{ url_for('static', filename='facebook-icon.png') }}" alt="Facebook"></a>
+            <a href="#"><img src="{{ url_for('static', filename='twitter-icon.png') }}" alt="Twitter"></a>
+            <a href="#"><img src="{{ url_for('static', filename='instagram-icon.png') }}" alt="Instagram"></a>
+        </div>
+    </footer>
+    
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

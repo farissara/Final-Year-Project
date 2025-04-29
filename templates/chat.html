@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with CarBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Al-Ameen Dealership</div>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li class="close-btn" onclick="toggleMenu()">✖</li>
+                <li><a href="{{url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('cars') }}">Listing</a></li>
+                <li><a href="{{url_for('features') }}">Features</a></li>
+                <li><a href="{{url_for('about') }}">About</a></li>
+                <li><a href="{{url_for('contact') }}">Contact</a></li>
+                <li><a href="{{url_for('favorites') }}">My Favorites</a></li>
+                <li><button onclick="logout()" id="logoutBtn">Logout</button></li>
+                <li><button onclick="deleteAccount()" id="deleteAccountBtn" class="danger-btn">Delete Account</button></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                &#9776;
+            </div>
+        </nav>
+    </header>
+
+    <!-- Chat Section -->
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>Al-Ameen Assistant</h2>
+        </div>
+        <div class="chat-window" id="chatWindow"></div>
+        <div class="chat-input-area">
+            <input type="text" id="userInput" placeholder="Type your message...">
+            <button class="send-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

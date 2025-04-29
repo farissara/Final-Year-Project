@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - Al-Ameen Dealership</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">Al-Ameen Dealership</div>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li class="close-btn" onclick="toggleMenu()">✖</li>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('cars') }}">Listing</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('login') }}" class="login-btn">Login</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                &#9776;
+            </div>
+        </nav>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="features-page">
+        <h1>Explore Our Features</h1>
+        <p>Discover how Al-Ameen Dealership enhances your car-buying experience.</p>
+        <div class="feature-cards">
+            <div class="card">
+                <h3>Personalized Suggestions</h3>
+                <p>Receive tailored recommendations based on your preferences, including budget, car type, and features.</p>
+            </div>
+            <div class="card">
+                <h3>24/7 Assistance</h3>
+                <p>Get instant support anytime through our AI-powered chatbot, available around the clock.</p>
+            </div>
+            <div class="card">
+                <h3>Seamless Experience</h3>
+                <p>Navigate through our inventory effortlessly with a user-friendly interface and advanced filters.</p>
+            </div>
+            <div class="card">
+                <h3>Exclusive Offers</h3>
+                <p>Access special deals and discounts exclusively available to Al-Ameen Dealership customers.</p>
+            </div>
+            <div class="card">
+                <h3>Comprehensive Details</h3>
+                <p>View detailed specifications, financing options, and comparison tools to make informed decisions.</p>
+            </div>
+            <div class="card">
+                <h3>Test Drive Booking</h3>
+                <p>Schedule test drives directly through our platform for a hands-on experience with your chosen car.</p>
+            </div>
+                
+        </div>
+    </section>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Al-Ameen Dealership. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Al-Ameen Dealership</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">Al-Ameen Dealership</div>
+        <nav>
+            
+            <ul class="nav-links" id="navLinks">
+                <li class="close-btn" onclick="toggleMenu()">✖</li>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('cars') }}">Listing</a></li>
+                <li><a href="{{ url_for('features') }}">Features</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('login') }}" class="login-btn">Login</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                &#9776;
+            </div>
+        </nav>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-text">
+                <h1>About Al-Ameen Dealership</h1>
+                <p>
+                    At Al-Ameen Dealership, we are committed to revolutionizing the car-buying experience.
+                    With decades of expertise in the automotive industry, we provide a seamless and personalized
+                    journey to help you find your perfect car. Our cutting-edge AI technology ensures every
+                    recommendation matches your unique preferences.
+                </p>
+                <p>
+                    Whether you're looking for a family car, a luxury vehicle, or an eco-friendly ride, Al-Ameen
+                    Dealership is your trusted partner. With a 24/7 virtual assistant, exclusive offers, and a
+                    comprehensive inventory, we prioritize customer satisfaction every step of the way.
+                </p>
+                <button class="cta-btn" onclick="window.location.href='contact.html'">Contact Us</button>
+            </div>
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='dealership-image.png') }}" alt="Al-Ameen Dealership" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Mission Section -->
+    <section id="mission" class="mission-section">
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to simplify the car-buying process, making it enjoyable, efficient, and tailored
+            to every customer’s needs. We strive to bridge the gap between technology and customer service,
+            delivering an experience that is innovative and trustworthy.
+            
+        </p>
+    </section>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Al-Ameen Dealership. All rights reserved.</p>
+    </footer>
+</body>
+</html>

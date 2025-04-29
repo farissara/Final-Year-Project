@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Cars - Al-Ameen Dealership</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">Al-Ameen Dealership</div>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li class="close-btn" onclick="toggleMenu()">✖</li>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('features') }}">Features</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li> 
+                <li><a href="{{ url_for('login') }}" class="login-btn">Login</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                &#9776;
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Search & Filter Section -->
+    
+
+    <!-- Cars Section -->
+    <section class="cars-section">
+        <h1>Explore Our Cars</h1>
+        <p>Browse through our collection of vehicles to find your perfect match.</p>
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Search by name or model...">
+            <button id="searchBtn">Search</button>
+            <button id="resetBtn">Reset</button> 
+    
+            <select id="filterFuel">
+                <option value="">Fuel Type</option>
+            </select>
+    
+            <select id="filterType">
+                <option value="">Car Type</option>
+            </select>
+    
+            <select id="filterTransmission">
+                <option value="">Transmission</option>
+            </select>
+        </div>
+        
+        <div class="car-cards" id="car-list"></div>
+        <div class="pagination">
+            <button id="prev-btn">Previous</button>
+            <span id="page-number">Page 1</span>
+            <button id="next-btn">Next</button>
+        </div>
+    </section>
+
+    <!-- Pagination Controls -->
+    
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Al-Ameen Dealership. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        
+    document.addEventListener("DOMContentLoaded", function () {
+    let carsData = [];
+    let filteredCars = [];
+    let currentPage = 1;
+    const carsPerPage = 10;
+
+    const carList = document.getElementById("car-list");
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const filterFuel = document.getElementById("filterFuel");
+    const filterType = document.getElementById("filterType");
+    const filterTransmission = document.getElementById("filterTransmission");
+
+    fetchCars();
+
+    function fetchCars() {
+        fetch("http://127.0.0.1:5001/cars")
+            .then(response => response.json())
+            .then(cars => {
+                carsData = cars;
+                filteredCars = [...carsData];
+                populateFilters();
+                displayCars(currentPage);
+            })
+            .catch(error => console.error("Error fetching cars:", error));
+    }
+
+    
+
+    function displayCars(page) {
+        carList.innerHTML = "";
+        const start = (page - 1) * carsPerPage;
+        const end = start + carsPerPage;
+        const paginatedCars = filteredCars.slice(start, end);
+
+        if (paginatedCars.length === 0) {
+            carList.innerHTML = `<p>No cars found.</p>`;
+            return;
+        }
+
+        paginatedCars.forEach(car => {
+            const carCard = `
+                <div class="car-card">
+                    <img src="${car.image_url || 'default.jpg'}" alt="${car.name}">
+                    <h3>${car.model} ${car.name}</h3>
+                    <p>£${new Intl.NumberFormat().format(car.price)}</p>
+                    <button onclick="window.location.href='/car-details?id=${car.id}'">View Details</button>
+                </div>`;
+            carList.innerHTML += carCard;
+        });
+
+        updatePagination();
+    }
+
+    function updatePagination() {
+        const totalPages = Math.ceil(filteredCars.length / carsPerPage);
+        document.getElementById("page-number").textContent = `Page ${currentPage} of ${totalPages || 1}`;
+        document.getElementById("prev-btn").disabled = currentPage === 1;
+        document.getElementById("next-btn").disabled = currentPage >= totalPages;
+    }
+
+    document.getElementById("prev-btn").addEventListener("click", function () {
+        if (currentPage > 1) {
+            currentPage--;
+            displayCars(currentPage);
+        }
+    });
+
+    document.getElementById("next-btn").addEventListener("click", function () {
+        if (currentPage * carsPerPage < filteredCars.length) {
+            currentPage++;
+            displayCars(currentPage);
+        }
+    });
+
+    function searchCars() {
+        const query = searchInput.value.trim().toLowerCase();
+        filteredCars = query
+            ? carsData.filter(car =>
+                car.name.toLowerCase().includes(query) ||
+                car.model.toString().includes(query)
+            )
+            : [...carsData];
+
+        currentPage = 1;
+        displayCars(currentPage);
+    }
+
+    searchBtn.addEventListener("click", searchCars);
+    searchInput.addEventListener("keypress", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            searchCars();
+        }
+    });
+
+    function filterCars() {
+        const fuel = filterFuel.value;
+        const type = filterType.value;
+        const transmission = filterTransmission.value;
+
+        filteredCars = carsData.filter(car =>
+            (fuel === "" || car.fuel_type === fuel) &&
+            (type === "" || car.car_type === type) &&
+            (transmission === "" || car.transmission === transmission)
+        );
+
+        currentPage = 1;
+        displayCars(currentPage);
+    }
+
+    function resetFilters() {
+        searchInput.value = "";
+        filterFuel.value = "";
+        filterType.value = "";
+        filterTransmission.value = "";
+
+        filteredCars = [...carsData];
+        currentPage = 1;
+        displayCars(currentPage);
+    }
+
+    function populateFilters() {
+        const fuelTypes = [...new Set(carsData.map(car => car.fuel_type))];
+        const carTypes = [...new Set(carsData.map(car => car.car_type))];
+        const transmissions = [...new Set(carsData.map(car => car.transmission))];
+
+        filterFuel.innerHTML += fuelTypes.map(type => `<option value="${type}">${type}</option>`).join("");
+        filterType.innerHTML += carTypes.map(type => `<option value="${type}">${type}</option>`).join("");
+        filterTransmission.innerHTML += transmissions.map(type => `<option value="${type}">${type}</option>`).join("");
+    }
+
+    filterFuel.addEventListener("change", filterCars);
+    filterType.addEventListener("change", filterCars);
+    filterTransmission.addEventListener("change", filterCars);
+    resetBtn.addEventListener("click", resetFilters);
+});
+
+</script>
+</body>
+</html>
